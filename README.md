@@ -30,8 +30,20 @@ run = "plugin smart-open -- code"
 desc = "VSCode: selected files, or the current directory"
 ```
 
-The first argument after `--` is the command to run. It can be anything that
-accepts files/directories as arguments, e.g. `mpv`, `zathura`, `xdg-open`.
+The command must be passed as a **single quoted argument**, so put any flags
+inside the quotes:
+
+```toml
+# fullscreen VLC
+run = "plugin smart-open -- 'vlc -f'"
+
+# VS Code, reuse the current window
+run = "plugin smart-open -- 'code -r'"
+```
+
+Without the quotes only the first word would be used. The command can be
+anything that accepts files/directories as arguments, e.g. `mpv`, `zathura`,
+`xdg-open`.
 
 ## How it works
 
